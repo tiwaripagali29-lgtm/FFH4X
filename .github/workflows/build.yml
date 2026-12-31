@@ -14,13 +14,8 @@ jobs:
 
       - name: Setup Android SDK
         uses: android-actions/setup-android@v4
-
-      - name: Install NDK + platform
-        run: |
-          SDKMANAGER=$(find $ANDROID_HOME/cmdline-tools -name sdkmanager 2>/dev/null | head -1)
-          echo "sdkmanager: $SDKMANAGER"
-          yes | "$SDKMANAGER" --licenses > /dev/null 2>&1 || true
-          "$SDKMANAGER" "ndk;26.1.10909125" "platforms;android-34" "build-tools;34.0.0"
+        with:
+          packages: 'platform-tools'
 
       - name: Generate project
         run: bash setup.sh
