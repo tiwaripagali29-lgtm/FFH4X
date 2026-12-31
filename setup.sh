@@ -29,6 +29,7 @@ plugins {
 android {
     namespace = "com.example.ffhack"
     compileSdk = 34
+    ndkVersion = "27.3.13750724"
 
     defaultConfig {
         applicationId = "com.example.ffhack"
@@ -507,3 +508,8 @@ class HackAccessibilityService : AccessibilityService() {
 EOF
 
 echo "[+] project generated"
+
+# generate gradle wrapper (uses the pinned 8.7 from setup-gradle)
+gradle wrapper --gradle-version 8.7
+
+echo "[+] wrapper generated"
